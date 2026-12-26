@@ -29,6 +29,11 @@ on:
         required: true
         type: boolean
         default: false
+      install-verilator:
+        description: 'Install verilator?'
+        required: true
+        type: boolean
+        default: false
       install-rust:
         description: 'Install Rust?'
         required: true
@@ -137,6 +142,16 @@ jobs:
       - shell: bash
         if: ${{ github.event.inputs.chosen-os != 'windows-latest' }}
         run: |
+          sudo chmod -R +x . && \
+          ls
+
+      - shell: bash
+        if: ${{ inputs.install-verilator == true && github.event.inputs.chosen-os == 'ubuntu-latest' }}
+        run: |
+          cd /opt && \
+          wget https://github.com/dirkarnez/verilator-prebuilt/releases/download/v5.054/verilator-v5.054-ubuntu-latest.zip && \
+          unzip verilator-v5.054-ubuntu-latest.zip -d verilator && \
+          cd ./verilator && \
           sudo chmod -R +x . && \
           ls
 
