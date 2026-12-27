@@ -148,6 +148,7 @@ jobs:
       - shell: bash
         if: ${{ inputs.install-verilator == true && github.event.inputs.chosen-os == 'ubuntu-latest' }}
         run: |
+          sudo apt update && sudo apt install -y ccache && \
           cd /opt && \
           wget https://github.com/dirkarnez/verilator-prebuilt/releases/download/v5.054/verilator-v5.054-ubuntu-latest.zip && \
           unzip verilator-v5.054-ubuntu-latest.zip -d verilator && \
