@@ -35,7 +35,7 @@ on:
         type: boolean
         default: false
       install-emscripten:
-        description: 'Install emscripten?'
+        description: 'Install emscripten (no `source emsdk_env.sh` is needed)?'
         required: true
         type: boolean
         default: false
