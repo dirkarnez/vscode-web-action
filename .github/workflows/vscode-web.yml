@@ -34,6 +34,11 @@ on:
         required: true
         type: boolean
         default: false
+      install-emscripten:
+        description: 'Install emscripten?'
+        required: true
+        type: boolean
+        default: false
       install-rust:
         description: 'Install Rust?'
         required: true
@@ -155,7 +160,14 @@ jobs:
           cd ./verilator && \
           sudo chmod -R +x . && \
           ls
-
+          
+      - if: ${{ inputs.install-emscripten == true }}
+        uses: emscripten-core/setup-emsdk@v15
+        
+      -  name: Verify emscripten
+        if: ${{ inputs.install-emscripten == true }}
+        run: emcc -v
+          
       - if: ${{ inputs.install-docker-buildx == true }}
         name: Setup QEMU
         uses: docker/setup-qemu-action@v3
