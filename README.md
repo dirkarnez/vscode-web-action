@@ -7,6 +7,7 @@ vscode-web-action
 ### TODOs
 - [ ] preinstall plugins
 - [ ] `cwd`
+- [ ] emscripten
 
 ### Notes
 - use local settings
