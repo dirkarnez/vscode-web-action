@@ -1,4 +1,4 @@
-name: vscode-server
+name: vscode-web
 on:
   workflow_dispatch:
     inputs:
