@@ -30,7 +30,7 @@ on:
         type: boolean
         default: false
       install-verilator:
-        description: 'Install verilator?'
+        description: 'Install verilator (`export VERILATOR_ROOT="/opt/verilator/share/verilator"`)?'
         required: true
         type: boolean
         default: false
