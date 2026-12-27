@@ -112,9 +112,9 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           # Repository name with owner. For example, actions/checkout
           # Default: ${{ github.repository }}
@@ -164,10 +164,10 @@ jobs:
       - if: ${{ inputs.install-emscripten == true }}
         uses: emscripten-core/setup-emsdk@v15
         
-      -  name: Verify emscripten
+      - name: Verify emscripten
         if: ${{ inputs.install-emscripten == true }}
         run: emcc -v
-          
+        
       - if: ${{ inputs.install-docker-buildx == true }}
         name: Setup QEMU
         uses: docker/setup-qemu-action@v3
