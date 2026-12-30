@@ -214,6 +214,13 @@ jobs:
         with:
           dotnet-version: latest
           dotnet-channel: LTS
+
+      # pkill -9 -f "dotnet.*serve"
+      - if: ${{ inputs.install-dotnet == true }}
+        run: |
+          dotnet workload install wasm-tools && \
+          dotnet workload install wasm-tools-net10 && \
+          dotnet tool install -g dotnet-serve
           
       - if: ${{ inputs.install-go == true }}
         uses: actions/setup-go@v6
